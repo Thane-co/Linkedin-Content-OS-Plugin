@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=1080">
+<title>Swap rows (old to new) wireframe</title>
+<!-- Layout: Swap rows (old to new). Flex: 6 to 10 rows. Each row = old thing, category, new thing. Header labels are short (a year or state); scale them up to about 84px when filled.
+     Canvas 1080x1350 locked. Brand only via CSS variables. data-reveal = GIF reading order.
+     Header is static (always visible); footer is static and identical in every wireframe. -->
+<style>
+:root{--bg:#efefef;--surface:#ffffff;--ink:#3a3a3a;--muted:#8c8c8c;--accent:#9a9a9a;--accent-2:#bcbcbc;
+--accent-3:#dcdcdc;--hairline:#cfcfcf;--radius:16px;--font:system-ui,-apple-system,'Segoe UI',sans-serif;
+--label-font:ui-monospace,'SF Mono',Menlo,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1350px;overflow:hidden}
+body{background:var(--bg);color:var(--ink);font-family:var(--font)}
+.canvas{position:relative;width:1080px;height:1350px;overflow:hidden}
+.main{position:absolute;left:56px;right:56px;top:56px;bottom:142px;display:flex;flex-direction:column;gap:20px}
+.eyebrow{font-family:var(--label-font);font-size:20px;letter-spacing:.14em;color:var(--accent);text-transform:uppercase}
+.title{font-size:60px;line-height:1.05;font-weight:800;letter-spacing:-.02em}
+.sub{font-size:26px;color:var(--muted);line-height:1.3}
+.card{background:var(--surface);border:2px solid var(--hairline);border-radius:var(--radius);padding:20px}
+.label{font-family:var(--label-font);font-size:18px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.h{font-size:26px;font-weight:700;line-height:1.15}
+.b{font-size:21px;color:var(--muted);line-height:1.3}
+.num{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--accent);
+color:var(--surface);font-weight:800;font-size:20px;font-family:var(--label-font)}
+.icon{flex:none;width:48px;height:48px;border-radius:12px;background:var(--accent-3)}
+.arrow{flex:none;color:var(--accent);font-size:28px;font-weight:800;align-self:center}
+.footer{position:absolute;left:0;right:0;bottom:0;height:110px;background:var(--accent);display:flex;
+align-items:center;justify-content:center;gap:20px;padding:0 56px;color:var(--on-accent,var(--surface))}
+.footer img{width:68px;height:68px;border-radius:50%;border:3px solid var(--on-accent,var(--surface));object-fit:cover}
+.footer [data-slot=footer-name]{font-size:28px;font-weight:800}
+.footer [data-slot=footer-cta]{font-size:24px;opacity:.9}
+.cols{display:grid;grid-template-columns:1fr 1fr;text-align:center;gap:40px}
+.big{font-size:40px;white-space:nowrap;font-weight:900;border-bottom:6px solid var(--ink);padding-bottom:4px}
+.big.r{border-color:var(--accent)}
+.kicker{text-align:center;font-family:var(--label-font);font-size:22px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
+.list{flex:1;display:flex;flex-direction:column;gap:8px}
+.srow{flex:1;display:grid;grid-template-columns:40px 36px 1fr 190px 1fr 36px;align-items:center;gap:14px;background:var(--surface);
+border:2px solid var(--ink);border-radius:var(--radius);padding:0 18px}
+.idx{font-family:var(--label-font);font-size:18px;color:var(--muted)}.box{width:36px;height:36px;border:2px solid var(--ink);border-radius:8px;background:var(--accent-3)}
+.from{text-align:right;font-size:26px;font-weight:700}.to{font-size:26px;font-weight:700}
+.mid{display:flex;flex-direction:column;align-items:center;gap:4px}.cat{white-space:nowrap;font-family:var(--label-font);font-size:13px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+.dot{width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--surface);display:grid;place-items:center;font-weight:800}</style></head>
+<body><div class="canvas">
+<div class="main">
+<div class="cols"><div class="big" data-slot="from-label" data-max="8">[BEFORE, up to 8 chars]</div><div class="big r" data-slot="to-label" data-max="8">[AFTER, up to 8 chars]</div></div>
+<div class="kicker" data-slot="title" data-max="30">[TITLE, up to 30 chars]</div>
+<div class="list">
+  <div class="srow" data-reveal="1"><span class="idx">01</span><div class="box"></div>
+    <div class="from" data-slot="row-1-from" data-max="18">[OLD, up to 18 chars]</div>
+    <div class="mid"><div class="cat" data-slot="row-1-category" data-max="14">[CATEGORY, up to 14 chars]</div><div class="dot">&rarr;</div></div>
+    <div class="to" data-slot="row-1-to" data-max="18">[NEW, up to 18 chars]</div><div class="box"></div></div>
+  <div class="srow" data-reveal="2"><span class="idx">02</span><div class="box"></div>
+    <div class="from" data-slot="row-2-from" data-max="18">[OLD, up to 18 chars]</div>
+    <div class="mid"><div class="cat" data-slot="row-2-category" data-max="14">[CATEGORY, up to 14 chars]</div><div class="dot">&rarr;</div></div>
+    <div class="to" data-slot="row-2-to" data-max="18">[NEW, up to 18 chars]</div><div class="box"></div></div>
+  <div class="srow" data-reveal="3"><span class="idx">03</span><div class="box"></div>
+    <div class="from" data-slot="row-3-from" data-max="18">[OLD, up to 18 chars]</div>
+    <div class="mid"><div class="cat" data-slot="row-3-category" data-max="14">[CATEGORY, up to 14 chars]</div><div class="dot">&rarr;</div></div>
+    <div class="to" data-slot="row-3-to" data-max="18">[NEW, up to 18 chars]</div><div class="box"></div></div>
+  <div class="srow" data-reveal="4"><span class="idx">04</span><div class="box"></div>
+    <div class="from" data-slot="row-4-from" data-max="18">[OLD, up to 18 chars]</div>
+    <div class="mid"><div class="cat" data-slot="row-4-category" data-max="14">[CATEGORY, up to 14 chars]</div><div class="dot">&rarr;</div></div>
+    <div class="to" data-slot="row-4-to" data-max="18">[NEW, up to 18 chars]</div><div class="box"></div></div>
+  <div class="srow" data-reveal="5"><span class="idx">05</span><div class="box"></div>
+    <div class="from" data-slot="row-5-from" data-max="18">[OLD, up to 18 chars]</div>
+    <div class="mid"><div class="cat" data-slot="row-5-category" data-max="14">[CATEGORY, up to 14 chars]</div><div class="dot">&rarr;</div></div>
+    <div class="to" data-slot="row-5-to" data-max="18">[NEW, up to 18 chars]</div><div class="box"></div></div>
+  <div class="srow" data-reveal="6"><span class="idx">06</span><div class="box"></div>
+    <div class="from" data-slot="row-6-from" data-max="18">[OLD, up to 18 chars]</div>
+    <div class="mid"><div class="cat" data-slot="row-6-category" data-max="14">[CATEGORY, up to 14 chars]</div><div class="dot">&rarr;</div></div>
+    <div class="to" data-slot="row-6-to" data-max="18">[NEW, up to 18 chars]</div><div class="box"></div></div>
+  <div class="srow" data-reveal="7"><span class="idx">07</span><div class="box"></div>
+    <div class="from" data-slot="row-7-from" data-max="18">[OLD, up to 18 chars]</div>
+    <div class="mid"><div class="cat" data-slot="row-7-category" data-max="14">[CATEGORY, up to 14 chars]</div><div class="dot">&rarr;</div></div>
+    <div class="to" data-slot="row-7-to" data-max="18">[NEW, up to 18 chars]</div><div class="box"></div></div>
+  <div class="srow" data-reveal="8"><span class="idx">08</span><div class="box"></div>
+    <div class="from" data-slot="row-8-from" data-max="18">[OLD, up to 18 chars]</div>
+    <div class="mid"><div class="cat" data-slot="row-8-category" data-max="14">[CATEGORY, up to 14 chars]</div><div class="dot">&rarr;</div></div>
+    <div class="to" data-slot="row-8-to" data-max="18">[NEW, up to 18 chars]</div><div class="box"></div></div>
+  <div class="srow" data-reveal="9"><span class="idx">09</span><div class="box"></div>
+    <div class="from" data-slot="row-9-from" data-max="18">[OLD, up to 18 chars]</div>
+    <div class="mid"><div class="cat" data-slot="row-9-category" data-max="14">[CATEGORY, up to 14 chars]</div><div class="dot">&rarr;</div></div>
+    <div class="to" data-slot="row-9-to" data-max="18">[NEW, up to 18 chars]</div><div class="box"></div></div>
+  <div class="srow" data-reveal="10"><span class="idx">10</span><div class="box"></div>
+    <div class="from" data-slot="row-10-from" data-max="18">[OLD, up to 18 chars]</div>
+    <div class="mid"><div class="cat" data-slot="row-10-category" data-max="14">[CATEGORY, up to 14 chars]</div><div class="dot">&rarr;</div></div>
+    <div class="to" data-slot="row-10-to" data-max="18">[NEW, up to 18 chars]</div><div class="box"></div></div>
+</div>
+</div>
+<footer class="footer">
+  <img data-slot="footer-avatar" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'><rect width='80' height='80' fill='%23bdbdbd'/><circle cx='40' cy='30' r='14' fill='%23e0e0e0'/><rect x='16' y='50' width='48' height='30' rx='24' fill='%23e0e0e0'/></svg>" alt="">
+  <div><span data-slot="footer-name" data-max="32">[NAME, up to 32 chars]</span>
+  <span data-slot="footer-cta" data-max="56">[CTA e.g. Follow for more on TOPIC, up to 56 chars]</span></div>
+</footer>
+</div></body></html>

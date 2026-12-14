@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<!--
+  WIREFRAME SKELETON for the linkedin-infographic skill.
+  Start here when you turn a sample infographic into a new wireframe.
+  Contract (same as every wireframe in references/wireframes/):
+  - One .canvas at exactly 1080 x 1350 px. No border, radius or shadow on it.
+  - Only these CSS variables carry brand: --bg --surface --ink --muted --accent --accent-2
+    --accent-3 --hairline --radius --font --label-font. Grey defaults below. render.py
+    overrides them from the person's infographic-brand.json, so never hard-code a color.
+  - Text slots: data-slot="<name>" data-max="<chars>" on a leaf element (text only inside),
+    with a [bracketed placeholder]. Never the sample's own words.
+  - Reveal order for the GIF: data-reveal="<n>" on each block, in reading order.
+  - The footer (CSS and markup) is locked and matches every starter wireframe. Copy it as is.
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>[wireframe id]</title>
+<style>
+  :root{
+    --bg:#EDEDED; --surface:#FFFFFF; --ink:#1F1F1F; --muted:#6B6B6B;
+    --accent:#8C8C8C; --accent-2:#A6A6A6; --accent-3:#C2C2C2; --hairline:#D2D2D2;
+    --radius:12px;
+    --font:Inter, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+    --label-font:var(--font);
+    /* 8pt spacing scale */
+    --s1:8px; --s2:16px; --s3:24px; --s4:32px; --s5:48px; --s6:64px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0; padding:0;}
+  body{background:#9A9A9A; display:flex; justify-content:center; -webkit-font-smoothing:antialiased;}
+
+  .canvas{
+    width:1080px; height:1350px; flex-shrink:0; overflow:hidden;
+    background:var(--bg); color:var(--ink); font-family:var(--font);
+    position:relative; display:flex; flex-direction:column;
+    padding:var(--s6) var(--s6) calc(110px + var(--s4));   /* room for the 110px footer */
+  }
+
+  /* HEAD: headline floor 72px, subtitle one line */
+  .title{ font-size:88px; font-weight:900; line-height:0.93; letter-spacing:-3px; margin:0; }
+  .subtitle{ font-size:26px; font-weight:600; color:var(--muted); margin-top:var(--s3); white-space:nowrap; }
+
+  /* BODY: replace with the sample's structure. Example: a 2 x 2 card grid. */
+  .body{ flex:1; min-height:0; margin-top:var(--s5); display:grid; grid-template-columns:1fr 1fr; gap:var(--s3); }
+  .card{
+    background:var(--surface); border:2px solid var(--hairline); border-radius:var(--radius);
+    padding:var(--s4); display:flex; flex-direction:column; gap:var(--s2); min-height:0;
+  }
+  .label{ font-family:var(--label-font); font-size:16px; font-weight:800; letter-spacing:2px; text-transform:uppercase; color:var(--accent); }
+  .card-title{ font-size:32px; font-weight:800; line-height:1.1; margin:0; }   /* floor 26px */
+  .card-body{ font-size:21px; line-height:1.4; margin:0; }                     /* floor 17px */
+
+  /* FOOTER: locked, identical in every wireframe. Never removed or shrunk. */
+.footer{position:absolute;left:0;right:0;bottom:0;height:110px;background:var(--accent);display:flex;
+align-items:center;justify-content:center;gap:20px;padding:0 56px;color:var(--surface)}
+.footer img{width:68px;height:68px;border-radius:50%;border:3px solid var(--surface);object-fit:cover}
+.footer [data-slot=footer-name]{font-size:28px;font-weight:800}
+.footer [data-slot=footer-cta]{font-size:24px;opacity:.9}
+</style>
+</head>
+<body>
+  <div class="canvas">
+    <h1 class="title" data-slot="title" data-max="40">[Headline, two lines at most]</h1>
+    <div class="subtitle" data-slot="subtitle" data-max="60">[One line subtitle]</div>
+
+    <div class="body">
+      <div class="card" data-reveal="1">
+        <span class="label" data-slot="card-1-label" data-max="16">[Label]</span>
+        <h2 class="card-title" data-slot="card-1-title" data-max="26">[Card title]</h2>
+        <p class="card-body" data-slot="card-1-body" data-max="90">[One real point from the post]</p>
+      </div>
+      <div class="card" data-reveal="2">
+        <span class="label" data-slot="card-2-label" data-max="16">[Label]</span>
+        <h2 class="card-title" data-slot="card-2-title" data-max="26">[Card title]</h2>
+        <p class="card-body" data-slot="card-2-body" data-max="90">[One real point from the post]</p>
+      </div>
+      <div class="card" data-reveal="3">
+        <span class="label" data-slot="card-3-label" data-max="16">[Label]</span>
+        <h2 class="card-title" data-slot="card-3-title" data-max="26">[Card title]</h2>
+        <p class="card-body" data-slot="card-3-body" data-max="90">[One real point from the post]</p>
+      </div>
+      <div class="card" data-reveal="4">
+        <span class="label" data-slot="card-4-label" data-max="16">[Label]</span>
+        <h2 class="card-title" data-slot="card-4-title" data-max="26">[Card title]</h2>
+        <p class="card-body" data-slot="card-4-body" data-max="90">[One real point from the post]</p>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <img data-slot="footer-avatar" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'><rect width='80' height='80' fill='%23bdbdbd'/><circle cx='40' cy='30' r='14' fill='%23e0e0e0'/><rect x='16' y='50' width='48' height='30' rx='24' fill='%23e0e0e0'/></svg>" alt="">
+      <div><span data-slot="footer-name" data-max="32">[NAME, up to 32 chars]</span>
+      <span data-slot="footer-cta" data-max="56">[CTA e.g. Follow for more on TOPIC, up to 56 chars]</span></div>
+    </footer>
+  </div>
+</body>
+</html>

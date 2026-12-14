@@ -1,0 +1,22 @@
+{
+  "_comment": "EXAMPLE ONLY. The real file is linkedin-brand/infographic-brand.json, written during onboarding. Only colors.bg, colors.accent and colors.ink are needed; render.py derives the rest.",
+  "name": "Jordan Lee",
+  "linkedin_url": "https://www.linkedin.com/in/your-handle/",
+  "avatar": "avatar.jpg",
+  "font": "Inter",
+  "label_font": "Inter",
+  "font_weights": "400;500;600;700;800;900",
+  "colors": {
+    "bg": "#0E1726",
+    "surface": "#16223A",
+    "ink": "#F4F7FF",
+    "muted": "#9AAAC4",
+    "accent": "#4F8CFF",
+    "accent_2": "#7C5CFF",
+    "accent_3": "#2EC4B6",
+    "hairline": "#2A3A58"
+  },
+  "corner_style": "soft",
+  "footer_cta": "Follow for more on running a lean consultancy",
+  "notes": "Dark navy page, so ink is near-white for contrast. Palette pulled from the person's website header."
+}

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=1080">
+<title>Bento explainer wireframe</title>
+<!-- Layout: Bento explainer. Flex: problem chain 3 to 5 steps; cycle 3 stages; 3 to 4 step cards; 2 to 3 reasons. Quote card optional.
+     Canvas 1080x1350 locked. Brand only via CSS variables. data-reveal = GIF reading order.
+     Header is static (always visible); footer is static and identical in every wireframe. -->
+<style>
+:root{--bg:#efefef;--surface:#ffffff;--ink:#3a3a3a;--muted:#8c8c8c;--accent:#9a9a9a;--accent-2:#bcbcbc;
+--accent-3:#dcdcdc;--hairline:#cfcfcf;--radius:16px;--font:system-ui,-apple-system,'Segoe UI',sans-serif;
+--label-font:ui-monospace,'SF Mono',Menlo,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1350px;overflow:hidden}
+body{background:var(--bg);color:var(--ink);font-family:var(--font)}
+.canvas{position:relative;width:1080px;height:1350px;overflow:hidden}
+.main{position:absolute;left:56px;right:56px;top:56px;bottom:142px;display:flex;flex-direction:column;gap:20px}
+.eyebrow{font-family:var(--label-font);font-size:20px;letter-spacing:.14em;color:var(--accent);text-transform:uppercase}
+.title{font-size:60px;line-height:1.05;font-weight:800;letter-spacing:-.02em}
+.sub{font-size:26px;color:var(--muted);line-height:1.3}
+.card{background:var(--surface);border:2px solid var(--hairline);border-radius:var(--radius);padding:20px}
+.label{font-family:var(--label-font);font-size:18px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.h{font-size:26px;font-weight:700;line-height:1.15}
+.b{font-size:21px;color:var(--muted);line-height:1.3}
+.num{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--accent);
+color:var(--surface);font-weight:800;font-size:20px;font-family:var(--label-font)}
+.icon{flex:none;width:48px;height:48px;border-radius:12px;background:var(--accent-3)}
+.arrow{flex:none;color:var(--accent);font-size:28px;font-weight:800;align-self:center}
+.footer{position:absolute;left:0;right:0;bottom:0;height:110px;background:var(--accent);display:flex;
+align-items:center;justify-content:center;gap:20px;padding:0 56px;color:var(--on-accent,var(--surface))}
+.footer img{width:68px;height:68px;border-radius:50%;border:3px solid var(--on-accent,var(--surface));object-fit:cover}
+.footer [data-slot=footer-name]{font-size:28px;font-weight:800}
+.footer [data-slot=footer-cta]{font-size:24px;opacity:.9}
+.head{text-align:center}.title{color:var(--accent)}
+.row{display:grid;gap:20px}.r1{grid-template-columns:1fr 1fr}.r2{grid-template-columns:repeat(4,1fr)}.r3{grid-template-columns:1.5fr 1fr;flex:1}
+.card{display:flex;flex-direction:column;gap:12px}
+.chain{display:flex;align-items:center;justify-content:space-between}.cs{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.cs .icon{width:60px;height:60px}.cs .b{font-size:18px}
+.cycle{display:flex;align-items:center;gap:12px;justify-content:center}.cyc{background:var(--accent-3);border-radius:10px;padding:10px 16px;font-weight:700;font-size:22px}
+.bs{background:var(--accent-3);border:0}.bn{font-family:var(--label-font);font-weight:800;color:var(--accent);background:var(--surface);align-self:flex-start;padding:2px 8px;border-radius:6px}
+.bs .h{font-size:23px}.bs .b{font-size:19px}
+.reasons{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.rs{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px}.rs .h{font-size:22px}.rs .b{font-size:18px}
+.quote{background:var(--accent-3);border:0;justify-content:center}.qt{font-size:30px;font-weight:800;line-height:1.2}</style></head>
+<body><div class="canvas">
+<div class="main">
+<div class="head"><div class="eyebrow" data-slot="eyebrow" data-max="32">[EYEBROW, up to 32 chars]</div><h1 class="title" data-slot="title" data-max="30">[TITLE, up to 30 chars]</h1><p class="sub" data-slot="tagline" data-max="56">[TAGLINE, up to 56 chars]</p></div>
+<div class="row r1">
+  <div class="card" data-reveal="1"><div class="h" data-slot="problem-title" data-max="30">[PROBLEM HEADING, up to 30 chars]</div><div class="chain"><div class="cs"><div class="icon"></div><div class="b" data-slot="problem-step-1" data-max="12">[STEP, up to 12 chars]</div></div><div class="arrow">&rsaquo;</div><div class="cs"><div class="icon"></div><div class="b" data-slot="problem-step-2" data-max="12">[STEP, up to 12 chars]</div></div><div class="arrow">&rsaquo;</div><div class="cs"><div class="icon"></div><div class="b" data-slot="problem-step-3" data-max="12">[STEP, up to 12 chars]</div></div><div class="arrow">&rsaquo;</div><div class="cs"><div class="icon"></div><div class="b" data-slot="problem-step-4" data-max="12">[STEP, up to 12 chars]</div></div></div><div class="b" data-slot="problem-note" data-max="90">[PROBLEM NOTE, up to 90 chars]</div></div>
+  <div class="card" data-reveal="2"><div class="h" data-slot="definition-title" data-max="30">[DEFINITION HEADING, up to 30 chars]</div><div class="cycle"><div class="cyc" data-slot="cycle-1" data-max="10">[STAGE, up to 10 chars]</div><div class="arrow">&rarr;</div><div class="cyc" data-slot="cycle-2" data-max="10">[STAGE, up to 10 chars]</div><div class="arrow">&rarr;</div><div class="cyc" data-slot="cycle-3" data-max="10">[STAGE, up to 10 chars]</div></div><div class="b" data-slot="definition-note" data-max="90">[DEFINITION NOTE, up to 90 chars]</div></div>
+</div>
+<div class="row r2">
+  <div class="card bs" data-reveal="3"><div class="bn">01</div><div class="h" data-slot="step-1-title" data-max="22">[STEP 1, up to 22 chars]</div>
+    <div class="b" data-slot="step-1-point-1" data-max="34">[POINT, up to 34 chars]</div><div class="b" data-slot="step-1-point-2" data-max="34">[POINT, up to 34 chars]</div></div>
+  <div class="card bs" data-reveal="4"><div class="bn">02</div><div class="h" data-slot="step-2-title" data-max="22">[STEP 2, up to 22 chars]</div>
+    <div class="b" data-slot="step-2-point-1" data-max="34">[POINT, up to 34 chars]</div><div class="b" data-slot="step-2-point-2" data-max="34">[POINT, up to 34 chars]</div></div>
+  <div class="card bs" data-reveal="5"><div class="bn">03</div><div class="h" data-slot="step-3-title" data-max="22">[STEP 3, up to 22 chars]</div>
+    <div class="b" data-slot="step-3-point-1" data-max="34">[POINT, up to 34 chars]</div><div class="b" data-slot="step-3-point-2" data-max="34">[POINT, up to 34 chars]</div></div>
+  <div class="card bs" data-reveal="6"><div class="bn">04</div><div class="h" data-slot="step-4-title" data-max="22">[STEP 4, up to 22 chars]</div>
+    <div class="b" data-slot="step-4-point-1" data-max="34">[POINT, up to 34 chars]</div><div class="b" data-slot="step-4-point-2" data-max="34">[POINT, up to 34 chars]</div></div>
+</div>
+<div class="row r3">
+  <div class="card" data-reveal="7"><div class="h" data-slot="reasons-title" data-max="30">[WHY IT MATTERS HEADING, up to 30 chars]</div><div class="reasons"><div class="rs"><div class="icon"></div><div class="h" data-slot="reason-1-title" data-max="18">[REASON, up to 18 chars]</div><div class="b" data-slot="reason-1-body" data-max="60">[REASON DETAIL, up to 60 chars]</div></div><div class="rs"><div class="icon"></div><div class="h" data-slot="reason-2-title" data-max="18">[REASON, up to 18 chars]</div><div class="b" data-slot="reason-2-body" data-max="60">[REASON DETAIL, up to 60 chars]</div></div><div class="rs"><div class="icon"></div><div class="h" data-slot="reason-3-title" data-max="18">[REASON, up to 18 chars]</div><div class="b" data-slot="reason-3-body" data-max="60">[REASON DETAIL, up to 60 chars]</div></div></div></div>
+  <div class="card quote" data-reveal="8"><div class="label" data-slot="quote-source" data-max="24">[QUOTE SOURCE, up to 24 chars]</div><div class="qt" data-slot="quote" data-max="80">[QUOTE OR KEY LINE, up to 80 chars]</div></div>
+</div>
+</div>
+<footer class="footer">
+  <img data-slot="footer-avatar" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'><rect width='80' height='80' fill='%23bdbdbd'/><circle cx='40' cy='30' r='14' fill='%23e0e0e0'/><rect x='16' y='50' width='48' height='30' rx='24' fill='%23e0e0e0'/></svg>" alt="">
+  <div><span data-slot="footer-name" data-max="32">[NAME, up to 32 chars]</span>
+  <span data-slot="footer-cta" data-max="56">[CTA e.g. Follow for more on TOPIC, up to 56 chars]</span></div>
+</footer>
+</div></body></html>
