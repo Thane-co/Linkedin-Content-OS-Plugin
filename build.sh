@@ -7,7 +7,6 @@ KIT="$(cd "$(dirname "$0")" && pwd)"
 VERSION="$(cat "$KIT/VERSION")"
 AUTHOR="${KIT_AUTHOR:-Thane & Co}"
 OUT="$KIT/dist/linkedin-content-kit"
-VOICE_SRC="$HOME/.claude/skills/voice-fingerprint"
 
 rm -rf "$KIT/dist" && mkdir -p "$OUT/.claude-plugin" "$OUT/skills"
 
@@ -24,9 +23,8 @@ cp "$KIT/PLUGIN-README.md" "$OUT/README.md"
 DESC_LEN=$(python3 -c "import json;print(len(json.load(open('$OUT/.claude-plugin/plugin.json'))['description']))")
 [[ $DESC_LEN -le 500 ]] || { echo "Plugin description is $DESC_LEN chars (max 500)"; exit 1; }
 
-# Skills: the kit's own, plus voice-fingerprint (canonical copy lives in ~/.claude/skills).
+# Skills, voice-fingerprint included (its one home is skills/; ~/.claude/skills links here).
 cp -R "$KIT/skills/"* "$OUT/skills/"
-cp -R "$VOICE_SRC" "$OUT/skills/voice-fingerprint"
 
 # Shared files (rules, finish line, check.py) go into every skill that writes, checks or
 # grades posts. Setup, research, profile and templatizing skills don't use them.
